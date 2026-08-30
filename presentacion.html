@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identidad Digital Descentralizada — Universidad Horizonte</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-dark:    #0a0f1e;
+      --bg-card:    #111827;
+      --bg-card2:   #1a2235;
+      --accent:     #00d4ff;
+      --accent2:    #7c3aed;
+      --accent3:    #10b981;
+      --accent4:    #f59e0b;
+      --danger:     #ef4444;
+      --text:       #e2e8f0;
+      --text-muted: #94a3b8;
+      --border:     rgba(0,212,255,.18);
+      --glow:       0 0 30px rgba(0,212,255,.25);
+      --radius:     1rem;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .deck { position: relative; z-index: 1; }
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .slide-inner { max-width: 1100px; width: 100%; margin: 0 auto; }
+
+    /* PORTADA */
+    #s1 {
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,.35) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0,212,255,.2) 0%, transparent 60%);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: .35rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      animation: fadeDown .8s ease both;
+    }
+    .cover-title {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeDown .9s .1s ease both;
+      margin-bottom: 1rem;
+    }
+    .cover-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      animation: fadeDown 1s .2s ease both;
+    }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      animation: fadeDown 1.1s .3s ease both;
+    }
+    .meta-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: .5rem;
+      padding: .5rem 1.2rem;
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+    .meta-chip span { color: var(--accent); font-weight: 600; }
+
+    /* HEADERS */
+    .section-label {
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-title em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-lead {
+      color: var(--text-muted);
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+    hr.divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+    /* GRIDS */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+    .card-icon { font-size: 2rem; margin-bottom: .75rem; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: #fff; }
+    .card p, .card li { font-size: .88rem; color: var(--text-muted); }
+    .card ul { padding-left: 1.1rem; }
+    .card-accent { border-color: var(--accent); }
+    .card-purple { border-color: var(--accent2); }
+    .card-green  { border-color: var(--accent3); }
+    .card-yellow { border-color: var(--accent4); }
+    .card-red    { border-color: var(--danger); }
+
+    .tag {
+      display: inline-block;
+      padding: .15rem .7rem;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+    .tag-accent  { background: rgba(0,212,255,.15);  color: var(--accent); }
+    .tag-purple  { background: rgba(124,58,237,.15); color: #a78bfa; }
+    .tag-green   { background: rgba(16,185,129,.15); color: var(--accent3); }
+    .tag-yellow  { background: rgba(245,158,11,.15); color: var(--accent4); }
+    .tag-red     { background: rgba(239,68,68,.15);  color: var(--danger); }
+
+    /* FLOW */
+    .flow { display: flex; flex-direction: column; gap: 0; }
+    .flow-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1.25rem;
+      align-items: flex-start;
+      position: relative;
+    }
+    .flow-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 56px;
+      width: 2px;
+      height: calc(100% - 16px);
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .flow-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 800;
+      color: var(--accent);
+      background: var(--bg-dark);
+      flex-shrink: 0;
+      box-shadow: var(--glow);
+    }
+    .flow-content {
+      padding: .75rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+    }
+    .flow-content h3 { font-size: .95rem; font-weight: 700; margin-bottom: .35rem; color: var(--accent); }
+    .flow-content p  { font-size: .85rem; color: var(--text-muted); }
+
+    /* CODE */
+    .code-block {
+      background: #040a17;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: .5rem;
+      padding: 1.2rem 1.5rem;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: .95rem;
+      color: var(--accent);
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+    .code-block .kw  { color: var(--accent2); }
+    .code-block .str { color: var(--accent3); }
+    .code-block .cm  { color: var(--text-muted); }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    thead th {
+      background: rgba(0,212,255,.08);
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: .85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    tbody td { padding: .75rem 1rem; border-bottom: 1px solid rgba(255,255,255,.05); color: var(--text); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(0,212,255,.04); }
+    .level-critical { color: var(--danger); font-weight: 700; }
+    .level-high     { color: var(--accent4); font-weight: 700; }
+    .level-medium   { color: #34d399; font-weight: 700; }
+
+    /* RISK BARS */
+    .risk-bar-wrap { display: flex; align-items: center; gap: .6rem; margin-top: .25rem; }
+    .risk-bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
+    .risk-bar-fill { height: 100%; border-radius: 999px; }
+
+    /* TWO-COL */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ARCH DIAGRAM */
+    .arch-diagram {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; align-items: center;
+      gap: .5rem; margin: 2rem 0;
+    }
+    .arch-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      padding: 1rem 1.25rem;
+      text-align: center; min-width: 140px;
+    }
+    .arch-node .icon  { font-size: 1.6rem; margin-bottom: .3rem; }
+    .arch-node .label { font-size: .8rem; font-weight: 700; color: #fff; }
+    .arch-node .sub   { font-size: .7rem; color: var(--text-muted); margin-top: .2rem; }
+    .arch-arrow { font-size: 1.4rem; color: var(--accent); }
+
+    /* HIGHLIGHT BOX */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(0,212,255,.07), rgba(124,58,237,.07));
+      border: 1px solid rgba(0,212,255,.25);
+      border-radius: var(--radius);
+      padding: 1.5rem; margin: 1.5rem 0;
+    }
+    .highlight-box p { color: var(--text); font-size: .9rem; }
+
+    /* CHECK LIST */
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+    .check-list li {
+      display: flex; gap: .75rem; align-items: flex-start;
+      font-size: .9rem; color: var(--text-muted);
+    }
+    .check-list li .ico {
+      flex-shrink: 0; width: 22px; height: 22px;
+      background: rgba(16,185,129,.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; color: var(--accent3); margin-top: .1rem;
+    }
+
+    /* NAV */
+    .nav-sidebar {
+      position: fixed; top: 50%; right: 1.5rem;
+      transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: .5rem;
+      z-index: 100;
+    }
+    .nav-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      cursor: pointer; transition: background .25s, transform .25s;
+      border: none; padding: 0;
+    }
+    .nav-dot:hover, .nav-dot.active { background: var(--accent); transform: scale(1.5); }
+    @media (max-width: 900px) { .nav-sidebar { display: none; } }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FOOTER NAV */
+    .slide-nav {
+      position: absolute; bottom: 1.5rem; right: 2rem;
+      display: flex; gap: .6rem;
+    }
+    .btn-nav {
+      background: rgba(0,212,255,.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: .5rem;
+      padding: .4rem 1rem;
+      font-size: .78rem;
+      cursor: pointer; text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-nav:hover { background: rgba(0,212,255,.25); }
+
+    /* STRIDE */
+    .stride-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem; }
+    .stride-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      padding: 1rem;
+    }
+    .stride-item .slabel { font-size: .65rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin-bottom: .3rem; }
+    .stride-item h4 { font-size: .88rem; font-weight: 700; margin-bottom: .4rem; }
+    .stride-item p  { font-size: .78rem; color: var(--text-muted); }
+
+    .slide-num { position: absolute; bottom: 1.5rem; left: 2rem; font-size: .7rem; color: var(--text-muted); letter-spacing: .08em; }
+
+    .data-pill {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--bg-card2); border: 1px solid var(--border);
+      border-radius: 999px; padding: .35rem .9rem; font-size: .78rem;
+    }
+    .data-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+  </style>
+</head>
+<body>
+
+<nav class="nav-sidebar" id="navSidebar">
+  <button class="nav-dot active" onclick="goTo('s1')" title="Portada"></button>
+  <button class="nav-dot" onclick="goTo('s2')" title="Introducción"></button>
+  <button class="nav-dot" onclick="goTo('s3')" title="Caso de Estudio"></button>
+  <button class="nav-dot" onclick="goTo('s4')" title="Arquitectura"></button>
+  <button class="nav-dot" onclick="goTo('s5')" title="Flujo Criptográfico"></button>
+  <button class="nav-dot" onclick="goTo('s6')" title="Especificación DID"></button>
+  <button class="nav-dot" onclick="goTo('s7')" title="Modelo Blockchain"></button>
+  <button class="nav-dot" onclick="goTo('s8')" title="Revocación"></button>
+  <button class="nav-dot" onclick="goTo('s9')" title="Análisis de Riesgos"></button>
+  <button class="nav-dot" onclick="goTo('s10')" title="Controles de Seguridad"></button>
+  <button class="nav-dot" onclick="goTo('s11')" title="Conclusión"></button>
+  <button class="nav-dot" onclick="goTo('s12')" title="Referencias"></button>
+</nav>
+
+<div class="deck">
+
+<!-- SLIDE 1: PORTADA -->
+<section class="slide" id="s1">
+  <div class="slide-inner" style="text-align:center">
+    <div class="badge">🔐 Ciberseguridad en Tecnologías Emergentes</div>
+    <h1 class="cover-title">Identidad Digital<br>Descentralizada</h1>
+    <p class="cover-subtitle">
+      Diseño de arquitectura DID + Credenciales Verificables Web3<br>
+      para la <strong>Universidad Horizonte</strong> — Caso Práctico
+    </p>
+    <div class="cover-meta">
+      <div class="meta-chip">Carrera: <span>Ingeniería en Ciberseguridad Online</span></div>
+      <div class="meta-chip">Profesor: <span>Saúl Ortega</span></div>
+      <div class="meta-chip">Estudiantes: <span>Jorge Astorga · Sebastián López</span></div>
+      <div class="meta-chip">Fecha: <span>29/08/2026</span></div>
+    </div>
+    <div style="margin-top:3rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+      <div class="data-pill"><span class="dot" style="background:var(--accent)"></span>W3C DID v1.0</div>
+      <div class="data-pill"><span class="dot" style="background:var(--accent2)"></span>Verifiable Credentials v2.0</div>
+      <div class="data-pill"><span class="dot" style="background:var(--accent3)"></span>Hyperledger Indy</div>
+      <div class="data-pill"><span class="dot" style="background:var(--accent4)"></span>Zero-Knowledge Proof</div>
+      <div class="data-pill"><span class="dot" style="background:var(--danger)"></span>NIST SP 800-30 / ISO 27005</div>
+    </div>
+  </div>
+  <div class="slide-num">01 / 12</div>
+  <div class="slide-nav"><a class="btn-nav" href="#s2">Siguiente ↓</a></div>
+</section>
+
+<!-- SLIDE 2: INTRODUCCIÓN -->
+<section class="slide" id="s2">
+  <div class="slide-inner">
+    <div class="section-label">01 — Introducción</div>
+    <h2 class="section-title">¿Por qué <em>Identidad Descentralizada</em>?</h2>
+    <p class="section-lead">Estudio de ciberseguridad, arquitectura y gestión de riesgos para migrar desde procesos manuales costosos hacia un ecosistema de confianza criptográfica basado en Web3.</p>
+    <div class="grid-3">
+      <div class="card card-accent">
+        <div class="card-icon">🎯</div>
+        <h3>Objetivo Principal</h3>
+        <p>Demostrar la viabilidad de un modelo de identidad que garantice <strong>confidencialidad, integridad y no repudio</strong> de atributos críticos sin exponer datos personales ni generar fricción excesiva.</p>
+      </div>
+      <div class="card card-purple">
+        <div class="card-icon">🏗️</div>
+        <h3>Metodología</h3>
+        <ul>
+          <li>Seguridad desde el diseño</li>
+          <li>Modelo Zero Trust</li>
+          <li>Separación on-chain / off-chain</li>
+          <li>Estándares W3C DID + VC</li>
+        </ul>
+      </div>
+      <div class="card card-green">
+        <div class="card-icon">🛡️</div>
+        <h3>Controles Propuestos</h3>
+        <ul>
+          <li>MFA · FIDO2 · WebAuthn</li>
+          <li>Secure Enclave / TEE</li>
+          <li>Shamir Secret Sharing</li>
+          <li>HSM FIPS 140-2 Nivel 3</li>
+          <li>Firmas BBS+ &amp; ZKP</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:1.5rem">
+      <p>🔑 <strong>Enfoque clave:</strong> Desplazar la confianza desde servidores centralizados hacia un ecosistema gobernado por el usuario, donde el estudiante controla soberanamente sus credenciales académicas.</p>
+    </div>
+  </div>
+  <div class="slide-num">02 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s1">↑ Anterior</a>
+    <a class="btn-nav" href="#s3">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 3: CASO DE ESTUDIO -->
+<section class="slide" id="s3">
+  <div class="slide-inner">
+    <div class="section-label">02 — Caso de Estudio</div>
+    <h2 class="section-title"><em>Universidad Horizonte</em></h2>
+    <p class="section-lead">Institución privada con 25.000 estudiantes en proceso de modernización de su identidad digital estudiantil.</p>
+    <div class="grid-4" style="margin-bottom:2rem">
+      <div class="card card-accent" style="text-align:center">
+        <div style="font-size:2.2rem;font-weight:800;color:var(--accent)">25.000</div>
+        <div style="font-size:.8rem;color:var(--text-muted)">Estudiantes</div>
+      </div>
+      <div class="card card-purple" style="text-align:center">
+        <div style="font-size:2.2rem;font-weight:800;color:#a78bfa">1.800</div>
+        <div style="font-size:.8rem;color:var(--text-muted)">Docentes</div>
+      </div>
+      <div class="card card-green" style="text-align:center">
+        <div style="font-size:2.2rem;font-weight:800;color:var(--accent3)">3+1</div>
+        <div style="font-size:.8rem;color:var(--text-muted)">Campus + Sede Virtual</div>
+      </div>
+      <div class="card card-yellow" style="text-align:center">
+        <div style="font-size:2.2rem;font-weight:800;color:var(--accent4)">3–7</div>
+        <div style="font-size:.8rem;color:var(--text-muted)">Días hábiles / trámite</div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 style="color:var(--danger);margin-bottom:.75rem">⚠️ Problema Actual</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem">
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--danger);margin-top:.1rem">✗</span>Validación manual de certificados en 3–7 días hábiles</li>
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--danger);margin-top:.1rem">✗</span>Alta carga administrativa e ineficiencia operativa</li>
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--danger);margin-top:.1rem">✗</span>Riesgo crítico de <strong>falsificación y fraude</strong> documental</li>
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--danger);margin-top:.1rem">✗</span>Altos costos operativos</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--accent3);margin-bottom:.75rem">✅ Solución Propuesta</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem">
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--accent3);margin-top:.1rem">✓</span>Sistema de identidad digital descentralizada (DID)</li>
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--accent3);margin-top:.1rem">✓</span>Credenciales Verificables (VC) en billetera móvil</li>
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--accent3);margin-top:.1rem">✓</span>Validación instantánea: <strong>días → milisegundos</strong></li>
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--accent3);margin-top:.1rem">✓</span>Blockchain de consorcio Hyperledger Indy (ReUNA)</li>
+          <li style="display:flex;gap:.6rem;align-items:flex-start;color:var(--text-muted);font-size:.88rem"><span style="color:var(--accent3);margin-top:.1rem">✓</span>Zero-Knowledge Proof para privacidad selectiva</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">03 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s2">↑ Anterior</a>
+    <a class="btn-nav" href="#s4">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 4: ARQUITECTURA -->
+<section class="slide" id="s4">
+  <div class="slide-inner">
+    <div class="section-label">03 — Arquitectura</div>
+    <h2 class="section-title">Roles del <em>Ecosistema DID</em></h2>
+    <p class="section-lead">El sistema se articula a través de cuatro roles W3C con separación estricta entre datos en cadena y fuera de cadena.</p>
+    <div class="arch-diagram">
+      <div class="arch-node" style="border-color:var(--accent2)">
+        <div class="icon">🏛️</div>
+        <div class="label">Emisor</div>
+        <div class="sub">Universidad / DIT</div>
+      </div>
+      <div class="arch-arrow">⟶</div>
+      <div class="arch-node" style="border-color:var(--accent)">
+        <div class="icon">📱</div>
+        <div class="label">Titular</div>
+        <div class="sub">Estudiante + Wallet</div>
+      </div>
+      <div class="arch-arrow">⟶</div>
+      <div class="arch-node" style="border-color:var(--accent3)">
+        <div class="icon">🔍</div>
+        <div class="label">Verificador</div>
+        <div class="sub">Empleador / Hospital</div>
+      </div>
+      <div class="arch-arrow" style="color:var(--accent4)">⟷</div>
+      <div class="arch-node" style="border-color:var(--accent4)">
+        <div class="icon">⛓️</div>
+        <div class="label">Registro</div>
+        <div class="sub">Hyperledger Indy</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card card-purple">
+        <div class="tag tag-purple">On-Chain</div>
+        <h3>Datos en el Registro Distribuido</h3>
+        <ul style="margin-top:.5rem">
+          <li>Identificadores Descentralizados (DIDs)</li>
+          <li>Claves públicas de verificación</li>
+          <li>Esquemas de datos abstractos (JSON-LD)</li>
+          <li>Raíces hash de listas de revocación</li>
+        </ul>
+        <p style="margin-top:.75rem;font-style:italic">🔒 Nunca se almacena PII en blockchain</p>
+      </div>
+      <div class="card card-accent">
+        <div class="tag tag-accent">Off-Chain</div>
+        <h3>Datos Fuera de Cadena</h3>
+        <ul style="margin-top:.5rem">
+          <li>Nombres, RUT, asignaturas, calificaciones</li>
+          <li>Credenciales Verificables cifradas</li>
+          <li>Almacenadas en <strong>billetera móvil del estudiante</strong></li>
+          <li>BD transaccionales de la universidad</li>
+        </ul>
+        <p style="margin-top:.75rem;font-style:italic">🛡️ Soberanía total del usuario sobre sus datos</p>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:1.25rem">
+      <p>⚖️ <strong>Cumplimiento normativo:</strong> Compatible con Ley 19.628 (Chile) y RGPD (UE) por separación estricta de datos personales fuera de la blockchain.</p>
+    </div>
+  </div>
+  <div class="slide-num">04 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s3">↑ Anterior</a>
+    <a class="btn-nav" href="#s5">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 5: FLUJO CRIPTOGRÁFICO -->
+<section class="slide" id="s5">
+  <div class="slide-inner">
+    <div class="section-label">04 — Flujo Criptográfico</div>
+    <h2 class="section-title">Ciclo de Vida de la <em>Credencial Verificable</em></h2>
+    <p class="section-lead">Protocolo de cuatro etapas para el intercambio seguro y soberano de información académica.</p>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h3>Generación de DIDs</h3>
+          <p>El estudiante instala la billetera digital móvil y genera localmente un par de claves asimétricas vinculadas a su DID. La universidad publica su DID institucional en la blockchain de consorcio como anclaje de confianza.</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h3>Emisión</h3>
+          <p>El estudiante se autentica en el portal académico. El servidor emisor consulta las BD internas, estructura un documento JSON-LD con atributos académicos y lo firma digitalmente con la clave privada institucional (custodiada en HSM). La VC se transmite vía mTLS a la billetera móvil.</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h3>Almacenamiento</h3>
+          <p>La billetera valida la firma digital del emisor y almacena la credencial en el almacenamiento local cifrado del dispositivo, protegido por TEE (Trusted Execution Environment) o Secure Enclave del procesador.</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num" style="border-color:var(--accent3);color:var(--accent3)">4</div>
+        <div class="flow-content" style="border-color:var(--accent3)">
+          <h3>Presentación y Verificación</h3>
+          <p>El estudiante genera una Presentación Verificable firmada con su clave privada. El verificador resuelve los DIDs en blockchain, valida la integridad criptográfica de las firmas y comprueba el estado de no-revocación — todo sin contactar a la universidad.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">05 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s4">↑ Anterior</a>
+    <a class="btn-nav" href="#s6">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 6: ESPECIFICACIÓN DID -->
+<section class="slide" id="s6">
+  <div class="slide-inner">
+    <div class="section-label">05 — Especificación Técnica</div>
+    <h2 class="section-title">Identificadores <em>Descentralizados</em></h2>
+    <p class="section-lead">Estructura formal del DID del estudiante bajo la sintaxis URI estándar del W3C, con método de resolución propio de la universidad.</p>
+    <div class="code-block">
+      <span class="kw">did</span>:<span class="str">horizonte</span>:<span class="cm">123456abcdef</span>
+    </div>
+    <div class="grid-3" style="margin-top:1.5rem">
+      <div class="card card-accent">
+        <div class="tag tag-accent">Componente 1</div>
+        <h3><code>did:</code></h3>
+        <p>Esquema estándar del W3C para todos los Identificadores Descentralizados. Define el namespace global.</p>
+      </div>
+      <div class="card card-purple">
+        <div class="tag tag-purple">Componente 2</div>
+        <h3><code>horizonte:</code></h3>
+        <p>Método DID de resolución específico. Define las reglas para buscar y resolver documentos DID dentro de la blockchain Hyperledger Indy de la universidad.</p>
+      </div>
+      <div class="card card-green">
+        <div class="tag tag-green">Componente 3</div>
+        <h3><code>123456abcdef</code></h3>
+        <p>Cadena única generada localmente mediante hash unidireccional <strong>SHA-256</strong> de la clave pública de verificación. Vincula la identidad al titular desde el origen.</p>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:1.5rem">
+      <div class="card card-accent">
+        <div class="card-icon">🔏</div>
+        <h3>Firmas BBS+ (Zero-Knowledge)</h3>
+        <p>Permiten <strong>revelación selectiva de atributos</strong>: el estudiante demuestra que tiene título universitario sin revelar nombre, RUT ni calificaciones. Implementa ZKP sobre credenciales multi-atributo.</p>
+      </div>
+      <div class="card card-yellow">
+        <div class="card-icon">🔄</div>
+        <h3>DIDs Únicos por Contexto</h3>
+        <p>Para prevenir la <strong>correlación transversal</strong> de identidades, el estudiante usa DIDs distintos ante cada verificador, impidiendo que terceros rastreen su actividad académica.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">06 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s5">↑ Anterior</a>
+    <a class="btn-nav" href="#s7">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 7: MODELO BLOCKCHAIN -->
+<section class="slide" id="s7">
+  <div class="slide-inner">
+    <div class="section-label">06 — Selección de Infraestructura</div>
+    <h2 class="section-title">¿Qué Blockchain <em>requiere la Universidad?</em></h2>
+    <p class="section-lead">Análisis comparativo para fundamentar la adopción de Hyperledger Indy como blockchain de consorcio.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Arquitectura</th>
+            <th>Gobernanza</th>
+            <th>Costos Operación</th>
+            <th>Idoneidad Horizonte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pública</strong><br><small style="color:var(--text-muted)">Ethereum, Solana</small></td>
+            <td>Completamente descentralizada y abierta</td>
+            <td style="color:var(--danger)">Variables y muy altos (gas fees)</td>
+            <td><span class="tag tag-red">❌ Inadecuada</span><br><small>Costos impredecibles impiden presupuestar</small></td>
+          </tr>
+          <tr>
+            <td><strong>Privada</strong><br><small style="color:var(--text-muted)">Hyperledger Fabric local</small></td>
+            <td>Centralizada (solo la universidad)</td>
+            <td style="color:var(--accent3)">Bajo (infraestructura propia)</td>
+            <td><span class="tag tag-yellow">⚠️ Insuficiente</span><br><small>No genera confianza a verificadores externos</small></td>
+          </tr>
+          <tr style="background:rgba(0,212,255,.04)">
+            <td><strong>Consorcio ✓</strong><br><small style="color:var(--text-muted)">Hyperledger Indy</small></td>
+            <td>Control compartido (ReUNA, universidades, MINEDUC)</td>
+            <td style="color:var(--accent3)">Sin gas. Mantenimiento compartido</td>
+            <td><span class="tag tag-green">✅ Óptima</span><br><small>Alta confianza, privacidad robusta, costo predecible</small></td>
+          </tr>
+          <tr>
+            <td><strong>Híbrida</strong><br><small style="color:var(--text-muted)">Dragonchain</small></td>
+            <td>Mixto: privado + anclajes públicos</td>
+            <td style="color:var(--accent4)">Bajo local + medio anclajes</td>
+            <td><span class="tag tag-yellow">⚠️ Satisfactoria</span><br><small>Complejidad de integración elevada</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="slide-num">07 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s6">↑ Anterior</a>
+    <a class="btn-nav" href="#s8">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 8: REVOCACIÓN -->
+<section class="slide" id="s8">
+  <div class="slide-inner">
+    <div class="section-label">07 — Revocación Criptográfica</div>
+    <h2 class="section-title">Status List <em>2.0 — Bitstring</em></h2>
+    <p class="section-lead">Revocación dinámica de credenciales sin comprometer la privacidad del estudiante, usando el estándar W3C Status List 2.0.</p>
+    <div class="grid-2">
+      <div class="card card-accent">
+        <div class="card-icon">🗺️</div>
+        <h3>Mapa de Bits (Bitstring)</h3>
+        <p>La DIT publica en blockchain un archivo comprimido criptográficamente donde cada posición es el índice de una credencial emitida.</p>
+        <hr class="divider" />
+        <div style="display:flex;gap:1rem;margin-top:.5rem">
+          <div style="text-align:center">
+            <div style="font-size:2rem;color:var(--accent3)">0</div>
+            <div style="font-size:.7rem;color:var(--text-muted)">Credencial válida</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:2rem;color:var(--danger)">1</div>
+            <div style="font-size:.7rem;color:var(--text-muted)">Credencial revocada</div>
+          </div>
+        </div>
+      </div>
+      <div class="card card-purple">
+        <div class="card-icon">⚡</div>
+        <h3>Ventajas del Esquema</h3>
+        <ul style="margin-top:.5rem">
+          <li>✓ Revocación instantánea: actualizar bit + firmar con HSM</li>
+          <li>✓ Verificador descarga mapa <strong>localmente</strong> sin consultar a la universidad</li>
+          <li>✓ Alta eficiencia y baja latencia</li>
+          <li>✓ Previene rastreo: <strong>sin consultas en caliente</strong></li>
+          <li>✓ Compatible con RGPD (sin correlación de uso)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:1.5rem">
+      <p>🔒 <strong>Privacy-preserving:</strong> El verificador nunca notifica a la universidad cuándo ni ante quién presenta sus títulos el estudiante. Se bloquea cualquier intento de rastreo no autorizado.</p>
+    </div>
+  </div>
+  <div class="slide-num">08 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s7">↑ Anterior</a>
+    <a class="btn-nav" href="#s9">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 9: ANÁLISIS DE RIESGOS -->
+<section class="slide" id="s9">
+  <div class="slide-inner">
+    <div class="section-label">08 — Análisis de Riesgos</div>
+    <h2 class="section-title">Modelado <em>STRIDE</em> + Matriz <em>NIST SP 800-30</em></h2>
+    <p class="section-lead">Análisis formal bajo ISO/IEC 27005 y NIST SP 800-30 Rev. 1. Nivel de Riesgo R = P × I (escala 1–5).</p>
+    <h3 style="color:var(--accent);margin-bottom:1rem;font-size:.95rem">Vectores de Amenaza — Metodología STRIDE</h3>
+    <div class="stride-grid" style="margin-bottom:2rem">
+      <div class="stride-item">
+        <div class="slabel">S — Spoofing</div>
+        <h4>Suplantación del Nodo Emisor</h4>
+        <p>Atacante falsifica la identidad institucional o clave del HSM</p>
+      </div>
+      <div class="stride-item">
+        <div class="slabel">T — Tampering</div>
+        <h4>Manipulación de Status List</h4>
+        <p>Alteración maliciosa del mapa de revocaciones en blockchain</p>
+      </div>
+      <div class="stride-item">
+        <div class="slabel">R — Repudiation</div>
+        <h4>Negación de Emisión</h4>
+        <p>Universidad niega haber emitido credencial sin auditoría forense</p>
+      </div>
+      <div class="stride-item">
+        <div class="slabel">I — Info Disclosure</div>
+        <h4>Correlación de DIDs</h4>
+        <p>Rastreo transversal del estudiante por reutilización de DID</p>
+      </div>
+      <div class="stride-item">
+        <div class="slabel">D — DoS</div>
+        <h4>Saturación de APIs</h4>
+        <p>Ataques a API Gateway y nodos blockchain en procesos críticos</p>
+      </div>
+      <div class="stride-item">
+        <div class="slabel">E — Elevation</div>
+        <h4>Abuso de Privilegios</h4>
+        <p>Administrativo emite credenciales falsas por permisos excesivos</p>
+      </div>
+    </div>
+    <h3 style="color:var(--accent);margin-bottom:1rem;font-size:.95rem">Matriz de Riesgos</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Riesgo</th>
+            <th style="text-align:center">P</th>
+            <th style="text-align:center">I</th>
+            <th style="text-align:center">Nivel R</th>
+            <th>Mitigación Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>R-01</strong></td>
+            <td>Robo de claves por malware / phishing</td>
+            <td style="text-align:center">4</td><td style="text-align:center">4</td>
+            <td style="text-align:center"><span class="level-critical">16 Crítico</span><div class="risk-bar-wrap"><div class="risk-bar-bg"><div class="risk-bar-fill" style="width:80%;background:var(--danger)"></div></div></div></td>
+            <td>Secure Enclave/TEE + MFA FIDO2/WebAuthn</td>
+          </tr>
+          <tr>
+            <td><strong>R-02</strong></td>
+            <td>Compromiso del nodo emisor / clave maestra</td>
+            <td style="text-align:center">1</td><td style="text-align:center">5</td>
+            <td style="text-align:center"><span class="level-medium">5 Medio</span><div class="risk-bar-wrap"><div class="risk-bar-bg"><div class="risk-bar-fill" style="width:25%;background:#34d399"></div></div></div></td>
+            <td>HSM FIPS 140-2 Nivel 3 + FAPI + mTLS</td>
+          </tr>
+          <tr>
+            <td><strong>R-03</strong></td>
+            <td>Correlación transversal de identidades</td>
+            <td style="text-align:center">4</td><td style="text-align:center">4</td>
+            <td style="text-align:center"><span class="level-critical">16 Crítico</span><div class="risk-bar-wrap"><div class="risk-bar-bg"><div class="risk-bar-fill" style="width:80%;background:var(--danger)"></div></div></div></td>
+            <td>DIDs únicos por contexto + BBS+ ZKP</td>
+          </tr>
+          <tr>
+            <td><strong>R-04</strong></td>
+            <td>Pérdida permanente del dispositivo móvil</td>
+            <td style="text-align:center">5</td><td style="text-align:center">3</td>
+            <td style="text-align:center"><span class="level-high">15 Alto</span><div class="risk-bar-wrap"><div class="risk-bar-bg"><div class="risk-bar-fill" style="width:75%;background:var(--accent4)"></div></div></div></td>
+            <td>Shamir Secret Sharing (Recuperación Social)</td>
+          </tr>
+          <tr>
+            <td><strong>R-05</strong></td>
+            <td>Registro inadvertido de PII en blockchain</td>
+            <td style="text-align:center">2</td><td style="text-align:center">5</td>
+            <td style="text-align:center"><span class="level-high">10 Alto</span><div class="risk-bar-wrap"><div class="risk-bar-bg"><div class="risk-bar-fill" style="width:50%;background:var(--accent4)"></div></div></div></td>
+            <td>Validación automática en API Gateway</td>
+          </tr>
+          <tr>
+            <td><strong>R-06</strong></td>
+            <td>Ataques DoS en APIs y nodo blockchain</td>
+            <td style="text-align:center">3</td><td style="text-align:center">3</td>
+            <td style="text-align:center"><span class="level-medium">9 Medio</span><div class="risk-bar-wrap"><div class="risk-bar-bg"><div class="risk-bar-fill" style="width:45%;background:#34d399"></div></div></div></td>
+            <td>WAF + Balanceadores + Microsegmentación</td>
+          </tr>
+          <tr>
+            <td><strong>R-07</strong></td>
+            <td>Fuga interna / emisión fraudulenta por personal</td>
+            <td style="text-align:center">2</td><td style="text-align:center">4</td>
+            <td style="text-align:center"><span class="level-medium">8 Medio</span><div class="risk-bar-wrap"><div class="risk-bar-bg"><div class="risk-bar-fill" style="width:40%;background:#34d399"></div></div></div></td>
+            <td>RBAC + Firma dual obligatoria</td>
+          </tr>
+          <tr>
+            <td><strong>R-08</strong></td>
+            <td>Sin consentimiento legal de menores de edad</td>
+            <td style="text-align:center">4</td><td style="text-align:center">4</td>
+            <td style="text-align:center"><span class="level-critical">16 Crítico</span><div class="risk-bar-wrap"><div class="risk-bar-bg"><div class="risk-bar-fill" style="width:80%;background:var(--danger)"></div></div></div></td>
+            <td>Portal de consentimiento de guardias legales</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="slide-num">09 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s8">↑ Anterior</a>
+    <a class="btn-nav" href="#s10">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 10: CONTROLES DE SEGURIDAD -->
+<section class="slide" id="s10">
+  <div class="slide-inner">
+    <div class="section-label">09 — Controles de Seguridad</div>
+    <h2 class="section-title">Tratamiento <em>Multicapa</em> de Riesgos</h2>
+    <p class="section-lead">Controles preventivos de seguridad desde el diseño para cada vector de amenaza identificado.</p>
+    <div class="grid-2">
+      <div class="card card-purple">
+        <div class="tag tag-purple">Gobernanza · R-07</div>
+        <div class="card-icon">🏛️</div>
+        <h3>Identidad Soberana y Governance Framework</h3>
+        <p>DIT + DJP establecen un marco de gobernanza con roles RBAC. Firmas criptográficas BBS+ para soportar ZKP y revelación selectiva. Firma dual obligatoria para emisión de credenciales críticas.</p>
+      </div>
+      <div class="card card-accent">
+        <div class="tag tag-accent">Autenticación · R-01</div>
+        <div class="card-icon">🔐</div>
+        <h3>MFA con FIDO2 / WebAuthn</h3>
+        <p>Protección contra phishing dirigido, SIM Swap y troyanos móviles. Autenticación basada en biometría local (Face ID, huella) + clave hardware resistente a phishing. Sin contraseñas transmitidas en red.</p>
+      </div>
+      <div class="card card-green">
+        <div class="tag tag-green">Claves · R-01 · R-04</div>
+        <div class="card-icon">🔑</div>
+        <h3>Gestión de Claves Criptográficas</h3>
+        <p>Claves del estudiante generadas en Secure Enclave (iOS) o TEE (Android) — nunca exportables. Para recuperación sin servidor central: <strong>Shamir Secret Sharing</strong> con guardianes de confianza designados por el estudiante.</p>
+      </div>
+      <div class="card card-yellow">
+        <div class="tag tag-yellow">Nodo Emisor · R-02</div>
+        <div class="card-icon">🖥️</div>
+        <h3>HSM FIPS 140-2 Nivel 3</h3>
+        <p>Clave maestra institucional en módulo de seguridad de hardware físico con auto-borrado ante intrusión. Firmas ejecutadas dentro del HSM sin exponer la clave. Acceso restringido vía FAPI + mTLS.</p>
+      </div>
+      <div class="card card-red" style="grid-column:span 2">
+        <div class="tag tag-red">Legal · R-08 — Ley 19.628 Chile</div>
+        <div class="card-icon">⚖️</div>
+        <h3>Controles Legales para Menores de Edad</h3>
+        <p>La DJP implementa un <strong>portal de consentimiento de guardias legales</strong>: durante la matrícula, tutores se autentican con cédula + Clave Única del Estado y firman digitalmente el consentimiento. Solo entonces el nodo DIT habilita el token de enrolamiento de la billetera del menor. Blindaje legal absoluto ante organismos reguladores.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">10 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s9">↑ Anterior</a>
+    <a class="btn-nav" href="#s11">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 11: CONCLUSIÓN -->
+<section class="slide" id="s11">
+  <div class="slide-inner">
+    <div class="section-label">10 — Conclusión</div>
+    <h2 class="section-title"><em>Impacto</em> y Recomendaciones</h2>
+    <p class="section-lead">La implementación del sistema DID en la Universidad Horizonte representa una transición estratégica que supera los paradigmas de seguridad tradicionales.</p>
+    <div class="two-col">
+      <div>
+        <h3 style="margin-bottom:1rem;font-size:1rem;color:var(--accent3)">✅ Logros del Sistema</h3>
+        <ul class="check-list">
+          <li><span class="ico">✓</span>Validación de certificados: <strong>días → milisegundos</strong></li>
+          <li><span class="ico">✓</span>Eliminación de riesgos de falsificación documental</li>
+          <li><span class="ico">✓</span>Soberanía de datos del estudiante sobre sus credenciales</li>
+          <li><span class="ico">✓</span>Análisis formal ISO 27005 + NIST SP 800-30</li>
+          <li><span class="ico">✓</span>Cumplimiento Ley 19.628 (Chile) y RGPD (UE)</li>
+          <li><span class="ico">✓</span>Interoperabilidad global con estándares W3C</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem;font-size:1rem;color:var(--accent4)">📋 Recomendaciones Finales</h3>
+        <ul class="check-list">
+          <li>
+            <span class="ico" style="background:rgba(245,158,11,.15);color:var(--accent4)">→</span>
+            Constituir formalmente la blockchain de consorcio integrada con <strong>ReUNA</strong> y el Ministerio de Educación
+          </li>
+          <li>
+            <span class="ico" style="background:rgba(245,158,11,.15);color:var(--accent4)">→</span>
+            Implementar programa de <strong>auditoría de código independiente</strong> y continuo
+          </li>
+          <li>
+            <span class="ico" style="background:rgba(245,158,11,.15);color:var(--accent4)">→</span>
+            Desplegar billetera móvil con <strong>ofuscación de código</strong> y protección anti-tampering
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:2rem;text-align:center">
+      <p style="font-size:1.05rem;font-weight:600">🌐 Una transición <em>confiable, legal, interoperable y duradera</em> que devuelve la soberanía de los datos digitales a la comunidad universitaria.</p>
+    </div>
+  </div>
+  <div class="slide-num">11 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s10">↑ Anterior</a>
+    <a class="btn-nav" href="#s12">Siguiente ↓</a>
+  </div>
+</section>
+
+<!-- SLIDE 12: REFERENCIAS -->
+<section class="slide" id="s12" style="min-height:auto;padding:3rem 2rem">
+  <div class="slide-inner">
+    <div class="section-label">11 — Referencias</div>
+    <h2 class="section-title" style="font-size:1.6rem">Bibliografía</h2>
+    <div class="card" style="margin-top:1.5rem">
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:.75rem">
+        <li style="font-size:.82rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:.6rem">Allen, C., Reed, D., &amp; Sabadello, M. (2021). <em>The Path to Self-Sovereign Identity.</em> Decentralized Identity Foundation.</li>
+        <li style="font-size:.82rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:.6rem">Atzei, N., Bartoletti, M., &amp; Cimoli, T. (2017). A Survey of Attacks on Ethereum Smart Contracts (SoK). <em>Principles of Security and Trust,</em> pp. 164-186. Springer.</li>
+        <li style="font-size:.82rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:.6rem">Buterin, V. (2021). <em>The Meaning of Decentralization.</em> Ethereum Foundation Blog.</li>
+        <li style="font-size:.82rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:.6rem">ENISA. (2021). <em>Cybersecurity Terminology and Threat Landscape.</em> European Union Agency for Cybersecurity.</li>
+        <li style="font-size:.82rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:.6rem">ISO/IEC. (2018). <em>ISO/IEC 27005: Information security risk management</em> (3rd ed.). Geneva: ISO.</li>
+        <li style="font-size:.82rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:.6rem">NIST. (2020). <em>NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments.</em> NIST.</li>
+        <li style="font-size:.82rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:.6rem">Rose, S., Borchert, O., Mitchell, S., &amp; Connelly, S. (2020). <em>Zero Trust Architecture (NIST SP 800-207).</em> NIST.</li>
+        <li style="font-size:.82rem;color:var(--text-muted);border-bottom:1px solid var(--border);padding-bottom:.6rem">W3C. (2022). <em>Decentralized Identifiers (DIDs) v1.0.</em> W3C Recommendation. <a href="https://www.w3.org/TR/did-1.0" style="color:var(--accent)">w3.org/TR/did-1.0</a></li>
+        <li style="font-size:.82rem;color:var(--text-muted)">W3C. (2023). <em>Verifiable Credentials Data Model v2.0.</em> W3C Recommendation. <a href="https://www.w3.org/TR/vc-data-model-2.0" style="color:var(--accent)">w3.org/TR/vc-data-model-2.0</a></li>
+      </ul>
+    </div>
+    <div style="text-align:center;margin-top:2rem;color:var(--text-muted);font-size:.82rem">
+      Jorge Astorga · Sebastián López — Ciberseguridad en Tecnologías Emergentes · 2026
+    </div>
+  </div>
+  <div class="slide-num">12 / 12</div>
+  <div class="slide-nav">
+    <a class="btn-nav" href="#s11">↑ Anterior</a>
+    <a class="btn-nav" href="#s1">⤴ Inicio</a>
+  </div>
+</section>
+
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots   = document.querySelectorAll('.nav-dot');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(slides).indexOf(entry.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.5 });
+  slides.forEach(s => observer.observe(s));
+  function goTo(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+</script>
+</body>
+</html>
